@@ -1,0 +1,423 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b12">
+
+<title>Bazigar Anuj | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    min-height:100svh;
+    background:
+    radial-gradient(ellipse at 50% 25%,rgba(38,135,82,.20),transparent 55%),
+    radial-gradient(ellipse at 90% 85%,rgba(225,194,93,.08),transparent 40%),
+    #06170f;
+
+    color:#fff;
+    font-family:'Rajdhani',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:18px;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND DECORATION */
+
+.orbit{
+    position:fixed;
+    width:300px;
+    height:300px;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.orbit.one{
+    top:-190px;
+    right:-100px;
+}
+
+.orbit.two{
+    bottom:-190px;
+    left:-100px;
+    border-color:rgba(214,184,74,.10);
+}
+
+/* MAIN CONTENT */
+
+.main{
+    width:100%;
+    max-width:370px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* TOP PILL */
+
+.top-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 16px;
+    border:1px solid rgba(255,255,255,.19);
+    border-radius:50px;
+    color:#fff;
+    background:rgba(255,255,255,.055);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.dot{
+    height:7px;
+    width:7px;
+    border-radius:50%;
+    background:#b5df59;
+    box-shadow:0 0 10px #b5df59;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.35;}
+}
+
+/* LOGO */
+
+.logo-wrap{
+    width:108px;
+    height:108px;
+    padding:4px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:linear-gradient(140deg,#fff4b1,#b8a04a,#fff);
+    box-shadow:
+    0 0 22px rgba(226,195,82,.30),
+    0 0 45px rgba(32,154,88,.15);
+    animation:glow 3s ease-in-out infinite alternate;
+}
+
+.logo-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid #082016;
+    display:block;
+}
+
+@keyframes glow{
+    to{
+        box-shadow:
+        0 0 30px rgba(226,195,82,.48),
+        0 0 50px rgba(32,154,88,.22);
+    }
+}
+
+/* CHANNEL NAME */
+
+.heading{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(34px,9vw,43px);
+    line-height:1;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:#fff;
+    text-transform:uppercase;
+    text-shadow:0 2px 20px rgba(255,255,255,.12);
+}
+
+.heading span{
+    color:#e4ca70;
+}
+
+/* SUBTITLE */
+
+.subtitle{
+    color:#a9d8b8;
+    font-size:11px;
+    letter-spacing:3px;
+    font-weight:700;
+    margin-top:9px;
+}
+
+/* JOIN BUTTON */
+
+.join-btn{
+    width:100%;
+    max-width:290px;
+    height:52px;
+    margin:22px auto 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    border-radius:50px;
+    text-decoration:none;
+    color:#092015;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:1.2px;
+
+    background:linear-gradient(
+        110deg,
+        #f4e7a2,
+        #d7bd59,
+        #fff0ad
+    );
+
+    border:1px solid #fff2b4;
+    box-shadow:0 5px 25px rgba(219,193,89,.22);
+    position:relative;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.join-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 30px rgba(228,201,106,.4);
+}
+
+.join-btn:before{
+    content:"";
+    position:absolute;
+    width:45%;
+    height:100%;
+    top:0;
+    left:-100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.7),
+        transparent
+    );
+    transform:skewX(-25deg);
+    animation:shine 3s infinite;
+}
+ @keyframes shine{
+    to{left:150%;}
+}
+
+.join-btn svg{
+    width:21px;
+    height:21px;
+    fill:#092015;
+    flex-shrink:0;
+}
+
+/* DESCRIPTION */
+
+.description{
+    color:#e1e9e3;
+    font-size:14px;
+    line-height:1.5;
+    font-weight:500;
+    max-width:305px;
+    margin:20px auto;
+}
+
+/* HIGHLIGHT CAPSULES */
+
+.highlights{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:18px;
+}
+
+.highlight{
+    border:1px solid rgba(255,255,255,.22);
+    background:linear-gradient(
+        120deg,
+        rgba(255,255,255,.10),
+        rgba(255,255,255,.035)
+    );
+    color:#fff;
+    padding:9px 15px;
+    border-radius:50px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.5px;
+    box-shadow:inset 0 1px 5px rgba(255,255,255,.05);
+    transition:.3s;
+}
+
+.highlight:hover{
+    border-color:#d9c16c;
+    color:#f1d879;
+}
+
+/* FOOTER BRANDING */
+
+.footer{
+    margin-top:25px;
+    padding-top:13px;
+    border-top:1px solid rgba(255,255,255,.12);
+    color:#a8b9ad;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:2px;
+}
+
+.footer span{
+    color:#e5ca70;
+    font-weight:800;
+    text-shadow:0 0 10px rgba(229,202,112,.25);
+}
+
+/* SMALL SCREEN */
+
+@media(max-height:700px){
+    .top-label{
+        margin-bottom:13px;
+    }
+
+    .logo-wrap{
+        width:90px;
+        height:90px;
+        margin-bottom:11px;
+    }
+
+    .join-btn{
+        margin-top:16px;
+        height:48px;
+    }
+
+    .description{
+        margin:14px auto;
+    }
+
+    .highlights{
+        margin-top:13px;
+    }
+
+    .footer{
+        margin-top:17px;
+    }
+}
+
+@media(max-width:350px){
+    .heading{
+        font-size:33px;
+    }
+
+    .highlight{
+        padding:8px 11px;
+    }
+
+    .description{
+        font-size:13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="orbit one"></div>
+<div class="orbit two"></div>
+
+<main class="main">
+
+    <!-- TOP LABEL -->
+
+    <div class="top-label">
+        <span class="dot"></span>
+        CRICKET ANALYSIS HUB
+    </div>
+
+    <!-- CHANNEL LOGO -->
+
+    <div class="logo-wrap">
+        <img
+        src="logo.png"
+        alt="Bazigar Anuj Logo"
+        onerror="this.onerror=null;this.src='https://i.postimg.cc/RCn8Vv7p/IMG-20261228-162828-273.jpg';"
+        >
+    </div>
+
+    <!-- CHANNEL NAME -->
+
+    <h1 class="heading">
+        BAZIGAR <span>ANUJ</span>
+    </h1>
+
+    <div class="subtitle">
+        THE GAME. THE ANALYSIS.
+    </div>
+
+    <!-- TELEGRAM BUTTON -->
+
+    <a
+    class="join-btn"
+    href="https://t.me/+9kwZDkDzXNFmNjY1"
+    target="_blank"
+    rel="noopener noreferrer"
+    >
+
+        <svg viewBox="0 0 24 24">
+            <path d="M21.8 4.2c.2-1-.8-1.8-1.8-1.4L2.7 9.6c-1.2.5-1.2 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.2 1.9 1.5 2.7.6l2.7-3.1 4.6 3.4c.9.7 2.2.2 2.4-.9L21.8 4.2ZM9 13.2l8.6-7.7-6.9 9.1-.3 3.3-1.4-4.7Z"/>
+        </svg>
+
+        JOIN TELEGRAM NOW
+
+    </a>
+
+    <!-- DESCRIPTION -->
+
+    <p class="description">
+        Cricket insights, detailed match breakdowns
+        and toss updates — all in one place.
+    </p>
+
+    <!-- HIGHLIGHTS -->
+
+    <div class="highlights">
+
+        <div class="highlight">
+            ✦ MATCH ANALYSIS
+        </div>
+
+        <div class="highlight">
+            ✦ TOSS UPDATES
+        </div>
+
+        <div class="highlight">
+            ✦ CRICKET INSIGHTS
+        </div>
+
+    </div>
+
+    <!-- SELIX BRANDING -->
+
+    <footer class="footer">
+        POWERED BY <span>SELIX ADS AGENCY</span>
+    </footer>
+
+</main>
+
+</body>
+</html>
